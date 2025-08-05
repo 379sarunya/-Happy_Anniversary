@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>สุขสันต์วันครบรอบ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at center, #fff0f5 0%, #ffc6d6 100%);
+    font-family: 'Itim', cursive;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1.animated {
+    margin-top: 30px;
+    font-size: 3.5rem;
+    color: #ff3366;
+    animation: pulse 2.5s infinite ease-in-out;
+    text-shadow: 3px 3px 6px #fff;
+    z-index: 2;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .image-container {
+    margin-top: 20px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .image-container img {
+    width: 260px;
+    max-width: 90vw;
+    border-radius: 30px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    border: 4px solid #fff;
+    background-color: #fff5f8;
+  }
+
+  .popup {
+    margin-top: 40px;
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #4b4b4b;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    line-height: 1.8;
+    z-index: 1;
+  }
+
+  .popup p {
+    margin: 0.8em 0;
+  }
+
+  #playButton {
+    margin: 30px auto;
+    background-color: #f3557dff;
+    color: white;
+    border: none;
+    padding: 16px 35px;
+    font-size: 1.2rem;
+    border-radius: 35px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+  }
+
+  #playButton:hover {
+    background-color: #cc0055;
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #ff6699;
+    transform: rotate(45deg);
+    animation: float 8s linear infinite;
+    opacity: 0.6;
+  }
+
+  .heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #ff6699;
+    border-radius: 50%;
+  }
+
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: -10px;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% {
+      transform: rotate(45deg) translateY(0);
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(45deg) translateY(-120vh);
+      opacity: 0;
+    }
+  }
+
+  audio {
+    display: none;
+  }
+
+  @media screen and (max-width: 480px) {
+    h1.animated {
+      font-size: 2.2rem;
+      margin-top: 20px;
+    }
+
+    .popup {
+      font-size: 1.1rem;
+      padding: 20px;
+    }
+
+    #playButton {
+      font-size: 1rem;
+      padding: 12px 25px;
+    }
+
+    .image-container img {
+      width: 80%;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+  <h1 class="animated">I ❤️ You</h1>
+
+  <!-- รูปคู่แบบ GIF -->
+  <div class="image-container">
+    <img src="luv.gif" alt="รูปเคลื่อนไหวของเรา" />
+  </div>
+
+  <!-- กล่องข้อความรัก -->
+  <div class="popup">
+    <p>💖 Happy Anniversary na ka 💖</p>
+    <p>may we stay together</p>
+    <p>like this for a long time</p>
+  </div>
+
+  <!-- ปุ่มเล่นเพลง -->
+  <button id="playButton">💞</button>
+
+  <!-- เพลงรัก -->
+  <audio id="bgMusic" loop>
+    <source src="love-song.mp3" type="audio/mpeg" />
+    เบราว์เซอร์ของคุณไม่รองรับการเล่นเพลง
+  </audio>
+
+  <!-- หัวใจลอย -->
+  <script>
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      heart.style.opacity = Math.random() * 0.6 + 0.4;
+      document.body.appendChild(heart);
+    }
+
+    const music = document.getElementById("bgMusic");
+    const playBtn = document.getElementById("playButton");
+
+    playBtn.addEventListener("click", () => {
+      music.play();
+      playBtn.style.display = "none"; // ซ่อนปุ่มเมื่อเริ่มเล่นเพลง
+    });
+  </script>
+
+</body>
+</html>
